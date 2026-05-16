@@ -1,15 +1,16 @@
-import dotenv from "dotenv";
-dotenv.config();
 import mongoose from "mongoose";
 import express from "express";
 import cors from "cors";
+import dotnev from "dotenv";
+
+dotnev.config();
 
 let app = express();
 
 app.use(express.json());
 app.use(cors());
 
-mongoose.connect(process.env.MONGO_URL).then(()=>console.log("MongoDB Connected")).catch(err=>console.log(err));
+mongoose.connect(process.env.MONGO_URI).then(()=>console.log("MongoDB Connected")).catch(err=>console.log(err));
 
 let table = new mongoose.Schema({
     bus_no:String,
@@ -36,6 +37,8 @@ app.post("/db",async(req,res)=>{
     res.send("Saved Successfully");
 })
 
-app.listen(process.env.PORT || 7780,()=>{
-    console.log("Server is Running");
+let PORT = process.env.PORT || 7780;
+
+app.listen(PORT,()=>{
+    console.log(`Server is Running on ${PORT}`);
 })
